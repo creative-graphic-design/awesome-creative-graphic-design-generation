@@ -3,10 +3,10 @@
 [![Catalog Check](https://github.com/creative-graphic-design/awesome-creative-graphic-design-generation/actions/workflows/catalog-check.yml/badge.svg)](https://github.com/creative-graphic-design/awesome-creative-graphic-design-generation/actions/workflows/catalog-check.yml)
 [![Awesome Lint](https://github.com/creative-graphic-design/awesome-creative-graphic-design-generation/actions/workflows/awesome-lint.yml/badge.svg)](https://github.com/creative-graphic-design/awesome-creative-graphic-design-generation/actions/workflows/awesome-lint.yml)
 
-![Total Resources](https://img.shields.io/badge/resources-267-informational)
-![Papers](https://img.shields.io/badge/papers-207-informational)
-![Datasets and Benchmarks](https://img.shields.io/badge/datasets%20%26%20benchmarks-40-informational)
-![Reproducibility Audited](https://img.shields.io/badge/reproducibility%20audited-188-informational)
+![Total Resources](https://img.shields.io/badge/resources-279-informational)
+![Papers](https://img.shields.io/badge/papers-216-informational)
+![Datasets and Benchmarks](https://img.shields.io/badge/datasets%20%26%20benchmarks-42-informational)
+![Reproducibility Audited](https://img.shields.io/badge/reproducibility%20audited-197-informational)
 
 ![Awesome Creative Graphic Design Generation teaser](.github/teaser.webp)
 
@@ -29,6 +29,7 @@ Short paper architecture labels are stored directly in [`data/resources.csv`](da
   - [Graphic Design Generation](#graphic-design-generation)
   - [Composable and Layered Asset Generation](#composable-and-layered-asset-generation)
   - [Typography and Text Rendering](#typography-and-text-rendering)
+  - [Graphic Design Understanding and Parsing](#graphic-design-understanding-and-parsing)
   - [Graphic Design Editing and Reconstruction](#graphic-design-editing-and-reconstruction)
   - [Scientific Figure and Graphical Abstract Generation](#scientific-figure-and-graphical-abstract-generation)
   - [Scientific Poster and Slide Generation](#scientific-poster-and-slide-generation)
@@ -69,6 +70,7 @@ Papers are classified by their **primary output and task**, rather than by model
 <li><strong>Graphic Design Generation:</strong> Goes beyond geometry to create a composed design artifact, such as backgrounds, imagery, typography, styles, layers, or editable HTML/CSS/PSD/PPTX structures.</li>
 <li><strong>Composable and Layered Asset Generation:</strong> Produces transparent, separable, layered, chroma-keyed, or intentionally empty-space visual assets that can be independently composed or edited in downstream design workflows.</li>
 <li><strong>Typography and Text Rendering:</strong> Focuses primarily on legible, faithful, or stylized text generation and placement within designed imagery.</li>
+<li><strong>Graphic Design Understanding and Parsing:</strong> Detects, segments, or interprets graphic-design elements and their ordering to recover structure from rendered compositions.</li>
 <li><strong>Graphic Design Editing and Reconstruction:</strong> Focuses on iterative editing, layer recovery, or conversion of rendered designs back into editable structures.</li>
 <li><strong>Scientific Figure and Graphical Abstract Generation:</strong> Converts scientific papers or long-form technical content into methodology figures, diagrams, Figure 1-style summaries, or graphical abstracts, including editable vector outputs.</li>
 <li><strong>Scientific Poster and Slide Generation:</strong> Covers research communication workflows that combine source-document understanding, content selection, layout, typography, rendering, and often editable poster or slide output.</li>
@@ -334,6 +336,8 @@ Papers are classified by their **primary output and task**, rather than by model
 
 #### 2026
 
+- [Stride](https://arxiv.org/abs/2610.13502) - Refines infographic designs through scale-aware multi-agent generation and visual verification over multiple candidate rounds.
+  - Details: **Architecture:** Agentic; VLM; Multi-stage System · Project: — · Code: `unknown` · Weights: `n/a` · **Base:** Open-weight image generator and multimodal verifier · **Train:** None · **Eval:** BizGenEval; IGenBench; WISE · **Output:** Raster infographic image.
 - [Designer-RSI](https://arxiv.org/abs/2609.22086) - Adapts a tool-using graphic-design agent through continually refined procedural memory learned from real user briefs.
   - Details: **Architecture:** Agentic · Project: — · Code: `unknown` · Weights: `n/a` · **Base:** Claude Sonnet 4; Claude Opus 4.6; 230+ professional design tools · **Train:** 1406 user-traffic and LLM-augmented design briefs · **Eval:** 200 held-out human-authored briefs; GenEval2; DPG-Bench; OneIG; specialized graphic-design benchmarks · **Output:** Editable graphic-design artifacts; tool-action trajectories.
 - [Human-aware Design Generation](https://doi.org/10.1145/3767308.3836019) · <img src="https://cdn.simpleicons.org/arxiv/24292F/FFFFFF" width="14" height="14" alt="arXiv"> [arXiv](https://arxiv.org/abs/2609.17689) - Completes graphic designs by jointly composing 3D human poses, 2D framing, and human-image placement (ACM MM 2026).
@@ -435,6 +439,8 @@ Papers are classified by their **primary output and task**, rather than by model
 
 #### 2026
 
+- [ProtoDiffusion](https://arxiv.org/abs/2611.26586) - Uses a shared spatial prototype and one token per layer to jointly generate or recover editable RGBA compositions with optional box guidance.
+  - Details: **Architecture:** Transformer; Diffusion; VAE · Project: — · Code: `unknown` · Weights: `unknown` · **Base:** Pretrained image Transformer; ProtoVAE shared prototype and per-layer candidate stream · **Eval:** LayerD; RevealLayers · **Output:** Editable RGBA layer stacks; composed RGB image.
 - [LayerCanvas](https://arxiv.org/abs/2610.18763) - Combines SVG-preserved structure and exact typography with layer-set diffusion to generate independently editable infographic layers for deterministic recomposition and localized editing.
   - Details: **Architecture:** Transformer; Diffusion · Project: — · Code: `unknown` · Weights: `unknown` · **Base:** Frozen MMDiT image backbone; layer-control and communication adapters · **Train:** InfoLayers · **Eval:** InfoLayers · **Output:** Editable SVG plus z-ordered raster layers and composed infographic.
 - [UniWorld-Design](https://arxiv.org/abs/2608.03971) - Treats semantic RGBA layers as the native design representation, with text-to-RGBA asset generation and instruction-controlled image-to-layer decomposition into ordered complete layers.
@@ -538,6 +544,14 @@ Papers are classified by their **primary output and task**, rather than by model
   - Details: **Architecture:** VAE · Project: — · <img src="https://cdn.simpleicons.org/github/24292F/FFFFFF" width="14" height="14" alt="GitHub"> [Code](https://github.com/chuhaojin/Text2Poster-ICASSP-22) (`inference only`) · <img src="https://cdn.simpleicons.org/github/24292F/FFFFFF" width="14" height="14" alt="GitHub"> [Weights](https://github.com/chuhaojin/Text2Poster-ICASSP-22/tree/master/checkpoint) (`released`) · **Base:** BriVL image-text retrieval; cascaded autoencoders for layout prediction/refinement · **Train:** Weakly and self-supervised poster layout data · **Eval:** Objective and subjective poster-quality evaluation · **Output:** Raster poster image.
 
 
+### Graphic Design Understanding and Parsing
+
+#### 2026
+
+- [DAD](https://arxiv.org/abs/2609.07072) - Autoregressively detects ordered amodal graphic-design elements with element-level policy optimization to recover occluded boxes for layer-aware parsing (NeurIPS 2026).
+  - Details: **Architecture:** Autoregressive; VLM · Project: — · <img src="https://cdn.simpleicons.org/github/24292F/FFFFFF" width="14" height="14" alt="GitHub"> [Code](https://github.com/dad887/DAD) (`inference only`) · <img src="https://cdn.simpleicons.org/huggingface/24292F/FFFFFF" width="14" height="14" alt="Hugging Face"> [Weights](https://huggingface.co/dad887/DAD-Public-Models) (`partial`) · **Base:** Qwen3-VL-2B-Instruct (released public-data baselines) · **Train:** DAD-10M; public DAD subset · **Eval:** Nine detection benchmarks; DAD public-data test split · **Output:** Ordered amodal element boxes; element types; layer-aware detection sequence.
+
+
 ### Graphic Design Editing and Reconstruction
 
 #### 2026
@@ -546,6 +560,8 @@ Papers are classified by their **primary output and task**, rather than by model
   - Details: **Architecture:** Flow Matching · Project: — · Code: `unknown` · Weights: `unknown` · **Base:** Four-stage visual-text model with rendering pretraining; instruction following; preference RL; spatial self-distillation · **Train:** Large-scale patch-level e-commerce poster data · **Eval:** PosterText benchmark · **Output:** Raster e-commerce poster and editable text-patch operations.
 - [ReDesign](https://arxiv.org/abs/2607.25565) - Recovers editable layer hierarchies, typography, geometry, colors, and grouping from raster design images (ECCV 2026).
   - Details: **Architecture:** Multi-stage System · [Project](https://jintae-00.github.io/ReDesign/) · <img src="https://cdn.simpleicons.org/github/24292F/FFFFFF" width="14" height="14" alt="GitHub"> [Code](https://github.com/jintae-00/ReDesign) (`pipeline`) · Weights: `n/a` · **Base:** VLM controller; PaddleOCR; Hi-SAM; Qwen-Image-Layered; GroundingDINO; SAM 2; VTracer · **Train:** None · **Eval:** Figma-909; Crello · **Output:** Editable JSON layer hierarchy with text; vector shapes; images; groups; z-order.
+- [StructuredEdit](https://arxiv.org/abs/2607.04612) - Edits structured design parameters under hard typography and layout constraints using differentiable rasterization and constraint-aware VLM tuning.
+  - Details: **Architecture:** VLM; Multi-stage System · Project: — · Code: `unknown` · Weights: `unknown` · **Base:** Vision-language model; differentiable rasterizer · **Train:** 125K validated design-edit triplets · **Eval:** Constraint satisfaction; matched element IoU; font identification; user study · **Output:** Editable graphic-design parameters and rendered composition.
 - [CreatiParser: Generative Image Parsing of Raster Graphic Designs into Editable Layers](https://arxiv.org/abs/2604.19632) - Parses flattened graphic designs into editable text, background, and sticker layers using a VLM text-rendering protocol and multi-branch RGBA diffusion, with preference alignment via ParserReward.
   - Details: **Architecture:** Diffusion; VLM; Multi-stage System · Project: — · Code: `unknown` · Weights: `unknown` · **Base:** VLM text-rendering protocol parser; multi-branch RGBA diffusion; ParserReward with GRPO · **Train:** Parser-40K; Crello · **Eval:** Parser-40K; Crello · **Output:** Editable text protocol; RGB background; RGBA sticker layers.
 - [ReLayout: Structure-Preserving Design Layout Editing](https://arxiv.org/abs/2602.01046) - Edits design layouts from natural-language intents while preserving unedited structure through relation graphs and self-supervised relation-aware design reconstruction.
@@ -621,8 +637,18 @@ Papers are classified by their **primary output and task**, rather than by model
 
 #### 2026
 
+- [KeyDeck](https://arxiv.org/abs/2611.33715) - Synthesizes multiple research papers into a personalized slide narrative with cross-paper reasoning and reference-guided visual design; introduces KeyBench.
+  - Details: **Architecture:** Agentic; VLM; Multi-stage System · Project: — · Code: `unknown` · Weights: `n/a` · **Base:** Multi-paper analysis; multimodal slide authoring agent · **Train:** None · **Eval:** KeyBench (100 expert multi-paper presentations) · **Output:** Editable PPTX slide deck.
+- [Logics-PPT](https://arxiv.org/abs/2610.30888) - Trains slide-generation agents with validated data synthesis, teacher enhancement, and verifiable aesthetic rewards.
+  - Details: **Architecture:** LLM; Multi-stage System · Project: — · <img src="https://cdn.simpleicons.org/github/24292F/FFFFFF" width="14" height="14" alt="GitHub"> [Code](https://github.com/alibaba/AgenticBigBang) (`pipeline`) · <img src="https://cdn.simpleicons.org/huggingface/24292F/FFFFFF" width="14" height="14" alt="Hugging Face"> [Weights](https://huggingface.co/Logics-MLLM/Logics-PPT-Qwen3.6-27B-RL) (`released`) · **Base:** Qwen3.6-27B; Qwen3.6-35B-A3B; OpenClaw slide tooling · **Train:** Synthesized presentation tasks and rubrics via PPTSynth · **Eval:** PresentBench · **Output:** Editable presentation / PPT artifacts.
+- [RAP / PosterRAG](https://arxiv.org/abs/2610.23230) - Introduces reusable paper-poster-HTML triplets and PosterRAG template retrieval and slot filling for editable scientific poster generation.
+  - Details: **Architecture:** Agentic; VLM; Multi-stage System · [Project](https://reconstruct-a-poster.github.io/) · <img src="https://cdn.simpleicons.org/github/24292F/FFFFFF" width="14" height="14" alt="GitHub"> [Code](https://github.com/VincentHancoder/RAP) (`inference only`) · <img src="https://cdn.simpleicons.org/huggingface/24292F/FFFFFF" width="14" height="14" alt="Hugging Face"> [Weights](https://huggingface.co/VincentHancoder/RAP-Qwen3.8-27B-RL) (`released`) · **Base:** Qwen3.8-27B; multimodal poster parsing and rendering · **Train:** RAP-25K · **Eval:** RAP-150; render-and-compare metrics · **Output:** Editable HTML/CSS scientific poster; raster poster preview.
 - [PosterVisor](https://arxiv.org/abs/2609.17326) - Uses persistent semantic-geometric contracts to control scientific-poster content, layout, validation, and repair.
   - Details: **Architecture:** Multi-stage System · Project: — · Code: `unknown` · Weights: `n/a` · **Base:** LLM/VLM orchestrator; Semantic-Geometric Contract; HTML/CSS and PPTX renderers · **Train:** None · **Eval:** Paper2Poster 100-paper benchmark; 30-paper secondary study · **Output:** HTML/CSS poster; editable PPTX; rendered poster image.
+- [ConvDeck](https://aclanthology.org/2026.findings-emnlp.541/) · <img src="https://cdn.simpleicons.org/arxiv/24292F/FFFFFF" width="14" height="14" alt="arXiv"> [arXiv](https://arxiv.org/abs/2609.00226) - Supports conversational paper-to-slide generation with separate outline and rendered-deck feedback loops (EMNLP Findings 2026).
+  - Details: **Architecture:** Agentic; VLM · [Project](https://convdeck.github.io/) · <img src="https://cdn.simpleicons.org/github/24292F/FFFFFF" width="14" height="14" alt="GitHub"> [Code](https://github.com/RehgLab/ConvDeck) (`pipeline`) · Weights: `n/a` · **Base:** ArcDeck; GPT-5 VLM reviewer; PptxGenJS renderer · **Train:** None · **Eval:** User-goal satisfaction; slide fidelity and coherence evaluations · **Output:** Editable PPTX.
+- [ReDeck](https://arxiv.org/abs/2609.00194) - Refines source-grounded editable slides through atomic edits with immediate rendering feedback and multilevel critics; introduces DeckQuiz.
+  - Details: **Architecture:** Agentic; VLM; Multi-stage System · [Project](https://microsoft.github.io/ReDeck/) · <img src="https://cdn.simpleicons.org/github/24292F/FFFFFF" width="14" height="14" alt="GitHub"> [Code](https://github.com/microsoft/ReDeck) (`pipeline`) · Weights: `n/a` · **Base:** Configurable multimodal LLM API; deterministic HTML slide renderer · **Train:** None · **Eval:** DeckQuiz · **Output:** Editable HTML slides; rendered PNG slides.
 - [PosterMELD](https://arxiv.org/abs/2608.02218) - Generates controllable, diverse scientific posters with multi-agent planning and editable print-ready PPTX outputs.
   - Details: **Architecture:** Agentic; LLM; VLM · [Project](https://jackey0903.github.io/PosterMELD/) · <img src="https://cdn.simpleicons.org/github/24292F/FFFFFF" width="14" height="14" alt="GitHub"> [Code](https://github.com/Shannon4Science/PosterMELD) (`pipeline`) · Weights: `n/a` · **Base:** Configurable text model; VLM review; image-generation API · **Train:** None · **Eval:** 621-paper benchmark · **Output:** Editable PPTX; PNG.
 - [Personalization as Inverse Planning](https://arxiv.org/abs/2607.00407) - Learns latent page-level design intents for agentic slide personalization through structural denoising and multi-agent reinforcement learning (ECCV 2026).
@@ -667,6 +693,8 @@ Datasets provide reusable examples, assets, annotations, or corpora for training
 
 ### 2026
 
+- [RAP-25K](https://huggingface.co/datasets/VincentHancoder/RAP) - Provides 25,435 paper-poster pairs with rendered posters, typed editable HTML templates, linked assets, and a 150-paper held-out poster-generation benchmark.
+- [DAD layered-design data](https://huggingface.co/datasets/dad887/DAD) - Releases annotated composite designs and aligned layer assets from the DAD graphic-design element-detection corpus; the public subset is smaller than the full 10M corpus.
 - [MTPaperBananaBench](https://shirley-wu.github.io/PaperBanana-Interact/index.html) - Benchmarks multi-turn scientific diagram refinement with 292 images and 3,518 user requirements covering content, layout, and visual representation.
 - [CoDeLayout](https://hukcc.github.io/Beyond-Atomic-Layouts/) - Provides 20,009 training and 387 manually verified test multi-layer graphic designs with rendered images, structured layer metadata, and QA annotations for compositional element pairs and design intent (ECCV 2026).
 - [SciFigQual-Bench](https://arxiv.org/abs/2607.27084) - Benchmarks scientific-figure quality with 6,308 expert-scored images grounded in captions, citations, and full-manuscript context.
@@ -726,6 +754,7 @@ Reusable scoring methods and evaluation procedures that compare generated design
 
 ### 2026
 
+- [GDB-Reward](https://arxiv.org/abs/2609.02813) - Combines visual quality, text and color fidelity, and spatial accuracy metrics into normalized reinforcement-learning rewards for graphic-design prompt optimization.
 - [PBS](https://github.com/JD-GenX/Uni-AdGen/tree/main/PBS_metrics) - Measures product-background similarity for evaluating advertising-image generation independently of text-generation metrics.
 - [PosterReward](https://arxiv.org/abs/2603.29855) - Provides poster-specific reward models that score graphic designs across visual quality, artifacts, textual accuracy, prompt fidelity, and aesthetics (CVPR 2026).
 ### 2024
