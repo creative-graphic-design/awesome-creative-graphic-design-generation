@@ -38,6 +38,7 @@ PAPER_CATEGORY_ORDER = [
     "Graphic Design Generation",
     "Composable and Layered Asset Generation",
     "Typography and Text Rendering",
+    "Graphic Design Understanding and Parsing",
     "Graphic Design Editing and Reconstruction",
     "Scientific Figure and Graphical Abstract Generation",
     "Scientific Poster and Slide Generation",
