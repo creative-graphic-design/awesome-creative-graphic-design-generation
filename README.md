@@ -3,8 +3,8 @@
 [![Catalog Check](https://github.com/creative-graphic-design/awesome-creative-graphic-design-generation/actions/workflows/catalog-check.yml/badge.svg)](https://github.com/creative-graphic-design/awesome-creative-graphic-design-generation/actions/workflows/catalog-check.yml)
 [![Awesome Lint](https://github.com/creative-graphic-design/awesome-creative-graphic-design-generation/actions/workflows/awesome-lint.yml/badge.svg)](https://github.com/creative-graphic-design/awesome-creative-graphic-design-generation/actions/workflows/awesome-lint.yml)
 
-![Total Resources](https://img.shields.io/badge/resources-279-informational)
-![Papers](https://img.shields.io/badge/papers-216-informational)
+![Total Resources](https://img.shields.io/badge/resources-281-informational)
+![Papers](https://img.shields.io/badge/papers-218-informational)
 ![Datasets and Benchmarks](https://img.shields.io/badge/datasets%20%26%20benchmarks-42-informational)
 ![Reproducibility Audited](https://img.shields.io/badge/reproducibility%20audited-197-informational)
 
@@ -556,6 +556,10 @@ Papers are classified by their **primary output and task**, rather than by model
 
 #### 2026
 
+- [LayersAsFrames](https://arxiv.org/abs/2612.06004) - Recasts raster-to-layer decomposition as image-to-video generation, using the flattened design as the first frame and recovering a depth-ordered stack of editable RGBA layers.
+  - Details: **Architecture:** Diffusion; Transformer.
+- [FastLayered](https://arxiv.org/abs/2611.39707) - Accelerates RGBA layer decomposition without retraining by calibrating per-layer flow velocities with the recomposited image, evaluated on Crello and Figma designs.
+  - Details: **Architecture:** Flow Matching.
 - [PosterText](https://arxiv.org/abs/2608.16289) - Unifies text-patch generation and editing for e-commerce posters with addition, deletion, modification, and style control.
   - Details: **Architecture:** Flow Matching · Project: — · Code: `unknown` · Weights: `unknown` · **Base:** Four-stage visual-text model with rendering pretraining; instruction following; preference RL; spatial self-distillation · **Train:** Large-scale patch-level e-commerce poster data · **Eval:** PosterText benchmark · **Output:** Raster e-commerce poster and editable text-patch operations.
 - [ReDesign](https://arxiv.org/abs/2607.25565) - Recovers editable layer hierarchies, typography, geometry, colors, and grouping from raster design images (ECCV 2026).
